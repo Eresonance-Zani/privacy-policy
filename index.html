@@ -97,7 +97,7 @@
 <body>
 
 <h1>SkulptAI Privacy Policy</h1>
-<p class="subtitle">Effective Date: January 4, 2026 &nbsp;|&nbsp; Last Updated: March 2026</p>
+<p class="subtitle">Effective Date: January 4, 2026 &nbsp;|&nbsp; Last Updated: August 22, 2026</p>
 
 <!-- Introduction -->
 <div class="intro-box">
@@ -151,11 +151,11 @@
     </div>
     <div class="item">
         <p class="item-label">On-Device Processing</p>
-        <p class="item-desc">Facial landmark detection is performed locally on your device using Apple Vision and ARKit frameworks. No raw face geometry data is transmitted to any server.</p>
+        <p class="item-desc">Facial landmark detection is performed locally on your device using Apple Vision and ARKit frameworks. The depth map, the 3D facial mesh and the face texture never leave your iPhone.</p>
     </div>
     <div class="item">
-        <p class="item-label">AI Analysis</p>
-        <p class="item-desc">Images are temporarily sent to Google Gemini AI for skin texture analysis and skincare recommendations.</p>
+        <p class="item-label">AI Analysis — what is actually sent</p>
+        <p class="item-desc">A Quick Scan sends the photo to Google Gemini AI, and — when TrueDepth is available — also sends, as text in the prompt, depth-derived line measurements for six facial zones in millimetres together with your face-to-camera distance. A 3D Scan sends still frames extracted from the capture. We state this explicitly because "the 3D scan stays on your iPhone" is true of the depth map and the mesh, but would leave the wrong impression on its own: numbers derived from that depth data do travel with the request. Nothing else derived from your face is transmitted.</p>
     </div>
     <div class="item">
         <p class="item-label">What We Don't Do</p>
@@ -278,10 +278,10 @@
 <div class="section">
     <div class="section-header">Section 6</div>
     <h2>AI Data Sharing Consent</h2>
-    <p>Before any data is sent to the AI service, SkulptAI displays an explicit consent dialog clearly identifying:</p>
+    <p>This section covers the personalised recommendation request, which is separate from the scan analysis described above. Before any data is sent to the AI service, SkulptAI displays an explicit consent dialog clearly identifying:</p>
     <div class="guarantee"><span class="check">✓</span><span><strong>What data is sent:</strong> Skin scan results, age, sex, skin type, Fitzpatrick type, medical history (allergies, medications, conditions), lifestyle, skincare goals, and environmental context (city, UV index, air quality).</span></div>
     <div class="guarantee"><span class="check">✓</span><span><strong>Who receives it:</strong> Google Gemini AI (paid API tier — data not used for model training).</span></div>
-    <div class="guarantee"><span class="check">✓</span><span><strong>What is NOT sent:</strong> Your name, email, photos, precise GPS coordinates, account ID, date of birth, and ethnicity are never transmitted to the AI service. All personal identifiers are stripped before transmission.</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>What is NOT sent with this request:</strong> Your name, email, photos, precise GPS coordinates, account ID, date of birth, and ethnicity. All personal identifiers are stripped before transmission. Scan images are sent only as part of the scan analysis described in the Face Data section above, never with this recommendation request.</span></div>
     <div class="guarantee"><span class="check">✓</span><span><strong>User control:</strong> You can revoke AI data sharing consent at any time in Settings → Data Privacy. If you decline, the app will continue to function without AI-powered recommendations.</span></div>
 </div>
 
@@ -289,10 +289,12 @@
 <div class="section">
     <div class="section-header">Section 7</div>
     <h2>Volume Analysis Disclaimer</h2>
-    <p>Our 3D volumetric analysis features use AI algorithms to estimate facial volume and detect potential filler artifacts. Please understand the following:</p>
-    <div class="guarantee"><span class="check">✓</span><span>Volume analysis is provided for wellness self-monitoring purposes only.</span></div>
-    <div class="guarantee"><span class="check">✓</span><span>Results are AI-estimated and not a substitute for professional medical assessment.</span></div>
-    <div class="guarantee"><span class="check">✓</span><span>Filler detection is algorithmic and may not be 100% accurate.</span></div>
+    <p>Please understand what the volume figures are, and what they are not:</p>
+    <div class="guarantee"><span class="check">✓</span><span><strong>They are not a measurement of your face.</strong> A volume figure is an age-30 population reference for your sex and ethnicity, minus a deficit the AI estimates from your photos. The reference is a population constant and is not scaled to the face in front of it, so a face larger or smaller than that cohort's shifts the result.</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>Comparison against your own earlier scans is the dependable use.</strong> Error common to both scans cancels out there. Absolute figures in cubic centimetres are not supported, because this sensor has never been characterised against an object of known geometry.</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>Where two readings disagree, or a comparison is too recent to be meaningful, the app withholds the result rather than showing a number it cannot support.</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>Volume analysis is provided for wellness self-monitoring purposes only, and is not a substitute for professional medical assessment.</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>Filler artifact detection is not enabled in this release.</strong> Earlier versions of this policy described it as a live feature. It is not one — the app shows an "unavailable" card in its place, and no filler detection runs on your data.</span></div>
     <div class="guarantee"><span class="check">✓</span><span>Always consult a qualified healthcare professional for medical decisions.</span></div>
 </div>
 
