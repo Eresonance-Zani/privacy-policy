@@ -1,27 +1,36 @@
-# Localized privacy policy — how to regenerate
+# SkulptAI public pages — how to regenerate
 
-`index.html` at the repository root is the **published English page**. It is generated,
-not edited: the source of truth is `tools/i18n/source.html`, which is the same page
-without the language bar.
+Two documents live here, each published in five languages:
 
-## To change the policy text
+| Document | Published at | Source |
+|---|---|---|
+| Privacy policy | `/`, `/ja/`, `/zh-Hant/`, `/zh-Hans/`, `/ko/` | `tools/i18n/policy/` |
+| Support | `/support/`, `/support/ja/`, … | `tools/i18n/support/` |
 
-1. Edit `tools/i18n/source.html`.
-2. Update every `tools/i18n/<lang>.json` whose entry the change affects.
-3. Delete `tools/i18n/source.sha`, then run `python3 tools/build.py`.
-4. Commit the regenerated `index.html`, `ja/`, `zh-Hant/`, `zh-Hans/`, `ko/` and the new sha.
+**Every published page is generated.** Do not edit `index.html` anywhere — edit the
+source under `tools/i18n/<doc>/source.html` and rebuild.
+
+## To change a page
+
+1. Edit `tools/i18n/<doc>/source.html`.
+2. Update every `tools/i18n/<doc>/<lang>.json` entry the change affects. Each file is
+   a list whose Nth entry is the Nth distinct text node of the English source;
+   `null` means "leave as written" (symbols, the contact address).
+3. Delete `tools/i18n/<doc>/source.sha`, then run `python3 tools/build.py` (or
+   `python3 tools/build.py support` for one document).
+4. Commit the regenerated pages and the new `source.sha`.
 
 ## Why the sha pin exists
 
-Translations are indexed **by position** in the list of distinct text nodes (126 of
-them). If `source.html` gains or loses a string, every later index shifts and the
-translated pages would silently say the wrong thing. `tools/i18n/source.sha` pins the
-file the indices were derived from, and the build refuses to run when it no longer
-matches — a loud failure instead of a quiet mistranslation.
+Translations are indexed **by position**. If a source gains or loses a string, every
+later index shifts and the translated pages would quietly say the wrong thing. The pin
+makes that a loud failure instead. It has already earned itself once: adding the
+language bar changed the node list, which is why the bar is applied on output rather
+than written into the source.
 
-The build also fails if any string that should have changed was left in English.
+The build also fails if a string that should have changed is still in English.
 
-## Authoritative version
+## The English version is authoritative
 
-The English page is authoritative. Each translated page says so and links back to it.
-Translations exist so readers can understand the policy, not to replace it.
+Each translated page says so and links back. Translations exist so readers can
+understand these documents, not to replace them.

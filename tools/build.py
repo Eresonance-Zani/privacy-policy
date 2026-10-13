@@ -1,29 +1,39 @@
 #!/usr/bin/env python3
-"""Build localized SkulptAI privacy-policy pages from the English index.html.
+"""Build the localized SkulptAI pages (privacy policy and support).
 
-Text nodes are replaced BY POSITION, so markup, CSS and structure stay identical to
-the English page and no English string has to be re-typed as a key. The source is
-pinned by hash: if index.html changes, the positions may shift and the build refuses
-to run rather than silently writing a mistranslated page.
+Each document has one English source under tools/i18n/<doc>/source.html and one
+translation file per language. Text nodes are replaced by EXACT whole-node match,
+so markup, CSS and structure are identical across every language — a translated
+page cannot drift structurally from the English one.
+
+Translations are indexed BY POSITION in the list of distinct text nodes, so two
+guards protect them:
+
+  * source.sha pins the file those positions were derived from. Edit the English
+    source and the build refuses to run until the indices are re-checked.
+  * any string that should have changed but is still English fails the build.
+
+The published English page is also generated here, from the same pristine source
+plus the language bar — never edited in place, so adding the bar can never shift
+the positions the translations depend on.
 """
 import hashlib, json, os, re, sys
 
-ROOT = os.path.dirname(os.path.abspath(__file__))          # …/tools
-SITE = os.path.dirname(ROOT)                                # repository root
-# The pristine English page, WITHOUT the language bar. Built artefacts (including
-# the published English index.html) are written from it, so adding the bar can never
-# shift the text-node positions the translations are indexed by.
-SRC = os.path.join(ROOT, 'i18n', 'source.html')
-EN_OUT = os.path.join(SITE, 'index.html')
-OUT = SITE
-NODES = 126
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+SITE = os.path.dirname(TOOLS)
 
-ORDER = ['en', 'ja', 'zh-Hant', 'zh-Hans', 'ko']
+DOCS = {
+    'policy':  {'dir': SITE,                           'nodes': 126},
+    'support': {'dir': os.path.join(SITE, 'support'),  'nodes': None},
+}
+
+LANGS = ['ja', 'zh-Hant', 'zh-Hans', 'ko']
+ORDER = ['en'] + LANGS
 LABEL = {'en': 'English', 'ja': '日本語', 'zh-Hant': '繁體中文',
          'zh-Hans': '简体中文', 'ko': '한국어'}
 
 # A CJK face ahead of the Latin stack, so glyphs never fall back to a font without
-# them. Appended only on localized pages; the English page keeps its own stack.
+# them. Applied only to localized pages; the English page keeps its own stack.
 CJK_FONTS = {
     'ja':      "'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo",
     'ko':      "'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic'",
@@ -50,9 +60,9 @@ LANGBAR_CSS = """
 def distinct_strings(html):
     """Every distinct text node, in document order.
 
-    DISTINCT, not positional: `✓` and `Sensitive` each appear many times, and the
-    150 text nodes in the page reduce to 126 unique strings. A translation file is
-    therefore indexed by unique string, and every repeat picks up the same wording.
+    DISTINCT, not positional: `✓` and `Sensitive` each appear many times. A
+    translation file is indexed by unique string, and every repeat of it picks up
+    the same wording.
     """
     seen = []
     for p in re.split(r'(<[^>]+>)', html):
@@ -87,72 +97,85 @@ def langbar(current):
     return '<nav class="langbar">\n    ' + '\n    '.join(out) + '\n</nav>'
 
 
-def build(code, strings, meta):
-    src = open(SRC, encoding='utf-8').read()
-    head, body = src.split('</head>', 1)
+def cross_links(html, doc, code):
+    """`{POLICY}` on the support page points at the policy in the SAME language."""
+    if doc != 'support':
+        return html
+    target = '../' if code == 'en' else f'../../{code}/'
+    return html.replace('{POLICY}', target)
 
-    head = head.replace('<html lang="en">', f'<html lang="{code}">')
-    head = head.replace(
-        "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;",
-        f"font-family: -apple-system, BlinkMacSystemFont, {CJK_FONTS[code]}, "
-        "'Segoe UI', Roboto, sans-serif;")
-    head = head.replace('<title>SkulptAI — Privacy Policy</title>', f"<title>{meta['title']}</title>")
+
+def render(doc, code, src, strings=None, meta=None):
+    head, body = src.split('</head>', 1)
     head = head.replace('    </style>', LANGBAR_CSS + '    </style>')
 
-    english = distinct_strings(body)
-    if len(english) != NODES:
-        raise SystemExit(f"{code}: expected {NODES} distinct strings, found {len(english)}")
-    if len(strings) != NODES:
-        raise SystemExit(f"{code}: translation file has {len(strings)} entries, expected {NODES}")
+    if code != 'en':
+        head = head.replace('<html lang="en">', f'<html lang="{code}">')
+        head = head.replace(
+            "font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;",
+            f"font-family: -apple-system, BlinkMacSystemFont, {CJK_FONTS[code]}, "
+            "'Segoe UI', Roboto, sans-serif;")
+        head = re.sub(r'<title>.*?</title>', f"<title>{meta['title']}</title>", head, flags=re.S)
 
-    # null means "leave as written" — symbols and the contact address.
-    mapping = {en: tr for en, tr in zip(english, strings) if tr is not None}
-    body = apply(body, mapping)
+        english = distinct_strings(body)
+        if strings is not None and len(strings) != len(english):
+            raise SystemExit(f"{doc}/{code}: {len(strings)} translations for "
+                             f"{len(english)} strings")
+        mapping = {en: tr for en, tr in zip(english, strings) if tr is not None}
+        body = apply(body, mapping)
 
-    # A string whose translation IS the original (✓, the copyright line) legitimately
-    # survives; only a string that should have CHANGED and did not is a failure.
-    left = [t for t in distinct_strings(body) if t in mapping and mapping[t] != t]
-    if left:
-        raise SystemExit(f"{code}: {len(left)} string(s) not replaced, first: {left[0][:60]!r}")
+        # A string whose translation IS the original (✓, the copyright line)
+        # legitimately survives; one that should have CHANGED and did not is a bug.
+        left = [t for t in distinct_strings(body) if t in mapping and mapping[t] != t]
+        if left:
+            raise SystemExit(f"{doc}/{code}: not replaced — {left[0][:60]!r}")
 
-    body = body.replace('<body>\n', '<body>\n\n%s\n\n<p class="translation-note">%s</p>\n'
-                        % (langbar(code), meta['note']), 1)
+        note = f'\n<p class="translation-note">{meta["note"]}</p>\n'
+    else:
+        note = ''
 
-    os.makedirs(os.path.join(OUT, code), exist_ok=True)
-    with open(os.path.join(OUT, code, 'index.html'), 'w', encoding='utf-8') as f:
-        f.write(head + '</head>' + body)
-
-
-def build_english():
-    """Publishes the English page: pristine text plus the language bar. Rebuilt from
-    SRC every time, so it is never edited in place and never drifts."""
-    src = open(SRC, encoding='utf-8').read()
-    src = src.replace('    </style>', LANGBAR_CSS + '    </style>')
-    src = src.replace('<body>\n', f'<body>\n\n{langbar("en")}\n', 1)
-    with open(EN_OUT, 'w', encoding='utf-8') as f:
-        f.write(src)
-    return True
+    body = body.replace('<body>\n', f'<body>\n\n{langbar(code)}\n{note}', 1)
+    return cross_links(head + '</head>' + body, doc, code)
 
 
-if __name__ == '__main__':
-    raw = open(SRC, 'rb').read()
-    digest = hashlib.sha256(raw).hexdigest()[:12]
-    pin = os.path.join(ROOT, 'i18n', 'source.sha')
+def build(doc):
+    cfg = DOCS[doc]
+    i18n = os.path.join(TOOLS, 'i18n', doc)
+    src = open(os.path.join(i18n, 'source.html'), encoding='utf-8').read()
+
+    digest = hashlib.sha256(src.encode()).hexdigest()[:12]
+    pin = os.path.join(i18n, 'source.sha')
     if os.path.exists(pin):
         expected = open(pin).read().strip()
         if expected != digest:
             raise SystemExit(
-                f"index.html changed (sha {digest}, expected {expected}).\n"
-                "Text-node positions may have moved — re-extract and re-check the\n"
-                "translations before building, then update i18n/source.sha.")
+                f"{doc}: source.html changed (sha {digest}, expected {expected}).\n"
+                f"Text-node positions may have moved — re-check tools/i18n/{doc}/*.json,\n"
+                f"then write the new sha to tools/i18n/{doc}/source.sha.")
     else:
         open(pin, 'w').write(digest + '\n')
-        print(f"pinned source sha {digest}")
+        print(f"  pinned {doc} source sha {digest}")
 
-    meta = json.load(open(os.path.join(ROOT, 'i18n', 'meta.json'), encoding='utf-8'))
-    for code in ['ja', 'zh-Hant', 'zh-Hans', 'ko']:
-        strings = json.load(open(os.path.join(ROOT, 'i18n', f'{code}.json'), encoding='utf-8'))
-        build(code, strings, meta[code])
-        print(f"✓ {code}/index.html — {NODES} nodes")
-    build_english()
-    print("✓ en/index.html — legal text unchanged, language bar added")
+    n = len(distinct_strings(src.split('</head>', 1)[1]))
+    if cfg['nodes'] and n != cfg['nodes']:
+        raise SystemExit(f"{doc}: expected {cfg['nodes']} strings, found {n}")
+
+    meta = json.load(open(os.path.join(i18n, 'meta.json'), encoding='utf-8'))
+    os.makedirs(cfg['dir'], exist_ok=True)
+    with open(os.path.join(cfg['dir'], 'index.html'), 'w', encoding='utf-8') as f:
+        f.write(render(doc, 'en', src))
+    print(f"  ✓ {doc}/en — {n} strings, legal text unchanged")
+
+    for code in LANGS:
+        strings = json.load(open(os.path.join(i18n, f'{code}.json'), encoding='utf-8'))
+        out = os.path.join(cfg['dir'], code)
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(render(doc, code, src, strings, meta[code]))
+        print(f"  ✓ {doc}/{code} — {n} strings")
+
+
+if __name__ == '__main__':
+    for doc in (sys.argv[1:] or DOCS):
+        print(doc)
+        build(doc)

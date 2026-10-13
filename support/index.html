@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkulptAI — Support</title>
+    <style>
+        :root {
+            --teal: #0D9488;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --border: #E2E8F0;
+            --green: #10B981;
+            --pink: #EC4899;
+            --orange: #F59E0B;
+            --blue: #3B82F6;
+            --purple: #7C3AED;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+        h1 { font-size: 28px; color: var(--teal); margin-bottom: 4px; }
+        h2 { font-size: 20px; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+        h3 { font-size: 16px; margin: 20px 0 8px; color: var(--dark); }
+        p { margin: 8px 0; color: #374151; }
+        .subtitle { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+        .intro-box {
+            background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px;
+            padding: 20px; margin: 20px 0;
+        }
+        .intro-box p { color: var(--gray); }
+        .section {
+            background: var(--light); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; margin: 16px 0;
+        }
+        .item { margin: 16px 0; }
+        .item-label { font-weight: 700; color: var(--dark); }
+        .item-desc { color: #4B5563; margin-top: 2px; }
+        .steps { margin: 6px 0 0 20px; }
+        .steps li { color: #4B5563; margin: 4px 0; }
+        .contact-box {
+            background: var(--light); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; margin: 24px 0; text-align: center;
+        }
+        .contact-box a { color: var(--teal); text-decoration: none; font-weight: 600; }
+        .links a { color: var(--teal); text-decoration: none; font-weight: 600; }
+        footer { text-align: center; color: var(--gray); font-size: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+        @media (max-width: 600px) {
+            body { padding: 16px 14px 40px; }
+        }
+
+        .langbar {
+            display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center;
+            font-size: 13px; margin-bottom: 20px; padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .langbar a { color: var(--teal); text-decoration: none; }
+        .langbar span { color: var(--gray); font-weight: 700; }
+        .translation-note {
+            background: var(--light); border: 1px solid var(--border); border-radius: 8px;
+            padding: 12px 14px; margin: 0 0 20px; font-size: 13px; color: var(--gray);
+        }
+        .translation-note a { color: var(--teal); }
+    </style>
+</head>
+<body>
+
+<nav class="langbar">
+    <span>English</span>
+    <a href="ja/">日本語</a>
+    <a href="zh-Hant/">繁體中文</a>
+    <a href="zh-Hans/">简体中文</a>
+    <a href="ko/">한국어</a>
+</nav>
+
+<h1>SkulptAI Support</h1>
+<p class="subtitle">eResonance &nbsp;|&nbsp; Zurich, Switzerland</p>
+
+<div class="intro-box">
+    <p>Welcome to SkulptAI Support. If something is not working, or you want to know what the app is actually doing with your data, start here.</p>
+</div>
+
+<div class="contact-box">
+    <h3>Contact Us</h3>
+    <p>Questions, feedback, or a problem to report — we read every message.</p>
+    <p><a href="mailto:info@eresonance.ch">info@eresonance.ch</a></p>
+    <p style="color: var(--gray); font-size: 13px; margin-top: 8px;">We typically respond within 24–48 hours.</p>
+</div>
+
+<h2>Frequently Asked Questions</h2>
+
+<div class="section">
+    <div class="item">
+        <p class="item-label">How does SkulptAI analyze my skin?</p>
+        <p class="item-desc">SkulptAI combines 3D facial scanning with AI analysis. It measures more than 20 skin and facial metrics, including hydration, texture, wrinkles, volume and pigmentation, and uses them to build a routine for you. It is a wellness app, not a medical device, and does not diagnose conditions.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">Is my data safe?</p>
+        <p class="item-desc">We take a privacy-first approach, and we would rather tell you exactly what happens than reassure you vaguely. Your name, email and precise location are stripped before anything is sent for AI analysis. Processed only on your device and never uploaded: facial landmark detection, the depth map, the 3D face mesh and the face texture. Sent for analysis: a Quick Scan sends the photo to Google Gemini, a 3D Scan sends still frames extracted from the capture, and where depth is available, line measurements in millimetres for six facial zones. Google deletes uploaded files within 48 hours and does not use them to train its models. Our Privacy Policy sets out the full detail.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">How do I delete my account?</p>
+        <p class="item-desc">Settings → Account → Delete Account. Your data is permanently removed from our servers within 30 days.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">What is included in the free version?</p>
+        <p class="item-desc">One full 3D skin and aesthetic analysis. Premium adds unlimited scans, wrinkle tracking over time, volume analysis and personalized routines.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">How often should I scan?</p>
+        <p class="item-desc">Once every one to two weeks. Scanning more often than that mostly measures capture variance rather than your skin — which is why the app withholds a comparison it considers too recent to be meaningful, and tells you the date it becomes available.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">Why does the app need camera access?</p>
+        <p class="item-desc">The camera captures the images the analysis is based on. Images are sent to Google Gemini for analysis over an encrypted connection and are deleted on Google's side within 48 hours. We do not keep your facial images on our own servers.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">Why does the app need location access?</p>
+        <p class="item-desc">To fetch the local UV Index and air quality, which affect the advice you are given. Your precise coordinates are used only to look those up and are stripped before anything reaches an AI service — only the city and country are shared.</p>
+    </div>
+
+    <div class="item">
+        <p class="item-label">How do I restore my subscription?</p>
+        <p class="item-desc">Settings → Subscription → Restore Purchases. Make sure you are signed in with the Apple ID that made the original purchase.</p>
+    </div>
+</div>
+
+<h2>Troubleshooting</h2>
+
+<div class="section">
+    <div class="item">
+        <p class="item-label">The app crashes on launch</p>
+        <ol class="steps">
+            <li>Close the app completely and reopen it.</li>
+            <li>Restart your device.</li>
+            <li>Update to the latest version from the App Store.</li>
+            <li>If it continues, email us — tell us your device and iOS version.</li>
+        </ol>
+    </div>
+
+    <div class="item">
+        <p class="item-label">The scan is not working</p>
+        <ol class="steps">
+            <li>Check the lighting. Natural, even light works best; the app checks this before the scan starts.</li>
+            <li>Watch the ring around your face. Green means your distance is right, amber means you are far enough back that fine lines stop being resolvable, red means you are outside the range the scan will accept.</li>
+            <li>Confirm camera permission is enabled in iOS Settings.</li>
+            <li>Keep your whole face visible and the device steady.</li>
+        </ol>
+    </div>
+
+    <div class="item">
+        <p class="item-label">My subscription is not recognized</p>
+        <ol class="steps">
+            <li>Settings → Restore Purchases.</li>
+            <li>Check you are signed in with the correct Apple ID.</li>
+            <li>Check the subscription is active in iOS Settings → your name → Subscriptions.</li>
+        </ol>
+    </div>
+
+    <div class="item">
+        <p class="item-label">A result says it is unavailable instead of showing a number</p>
+        <p class="item-desc">That is deliberate, not a fault. When a comparison would not be meaningful — too few days since your reference scan, a different device, or a region the scan could not read — the app withholds the figure and states why, rather than showing one it cannot support.</p>
+    </div>
+</div>
+
+<h2>Account and Data</h2>
+
+<div class="section">
+    <div class="item">
+        <p class="item-label">Request your data</p>
+        <p class="item-desc">Email info@eresonance.ch with the subject "Data Request", from your registered email address, and we will send a copy of the personal data we hold about you.</p>
+    </div>
+    <div class="item">
+        <p class="item-label">Delete your data</p>
+        <p class="item-desc">Settings → Account → Delete Account, or email info@eresonance.ch with the subject "Delete My Data".</p>
+    </div>
+    <div class="item">
+        <p class="item-label">Your rights</p>
+        <p class="item-desc">You can request access, correction or erasure of your data, and you can opt out of having your anonymized data used for improving our analysis. SkulptAI is built to meet GDPR requirements; the Privacy Policy sets out each right and how to exercise it.</p>
+    </div>
+</div>
+
+<h2>About SkulptAI</h2>
+
+<div class="section">
+    <p>SkulptAI is developed by eResonance in Zurich, Switzerland. We are trying to make careful facial and skin measurement available to anyone with an iPhone — and to be honest about the limits of what a phone camera can measure.</p>
+    <p class="links" style="margin-top: 12px;"><a href="../">Privacy Policy</a></p>
+</div>
+
+<footer>
+    <p>&copy; 2024-2026 eResonance. All rights reserved.</p>
+    <p>SkulptAI is a general wellness application and is not a medical device.</p>
+</footer>
+
+</body>
+</html>
