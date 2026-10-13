@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkulptAI — 隐私政策</title>
+    <style>
+        :root {
+            --teal: #0D9488;
+            --dark: #1E293B;
+            --gray: #64748B;
+            --light: #F8FAFC;
+            --border: #E2E8F0;
+            --green: #10B981;
+            --pink: #EC4899;
+            --orange: #F59E0B;
+            --blue: #3B82F6;
+            --purple: #7C3AED;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+            color: var(--dark);
+            background: #fff;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px 20px 60px;
+        }
+        h1 { font-size: 28px; color: var(--teal); margin-bottom: 4px; }
+        h2 { font-size: 20px; margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+        h3 { font-size: 16px; margin: 20px 0 8px; color: var(--dark); }
+        p { margin: 8px 0; color: #374151; }
+        .subtitle { color: var(--gray); font-size: 14px; margin-bottom: 24px; }
+        .intro-box {
+            background: #EFF6FF; border: 1px solid #BFDBFE; border-radius: 12px;
+            padding: 20px; margin: 20px 0;
+        }
+        .intro-box p { color: var(--gray); }
+        .section {
+            background: var(--light); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; margin: 16px 0;
+        }
+        .section-header {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+            color: var(--gray); margin-bottom: 4px;
+        }
+        .disclosure {
+            background: linear-gradient(135deg, rgba(236,72,153,0.06), rgba(139,92,246,0.04));
+            border: 2px solid rgba(236,72,153,0.3); border-radius: 12px;
+            padding: 20px; margin: 16px 0;
+        }
+        .disclosure h2 { color: var(--pink); border: none; margin-top: 0; padding: 0; }
+        .ai-section {
+            background: linear-gradient(135deg, rgba(245,158,11,0.06), rgba(234,179,8,0.04));
+            border: 2px solid rgba(245,158,11,0.3); border-radius: 12px;
+            padding: 20px; margin: 16px 0;
+        }
+        .ai-section h2 { color: var(--orange); border: none; margin-top: 0; padding: 0; }
+        .item { margin: 12px 0; }
+        .item-label { font-weight: 700; color: var(--dark); }
+        .item-desc { color: #4B5563; margin-top: 2px; }
+        .guarantee {
+            display: flex; align-items: flex-start; gap: 8px; margin: 6px 0;
+        }
+        .guarantee .check { color: var(--green); font-weight: bold; flex-shrink: 0; }
+        .retention-table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+        .retention-table td {
+            padding: 6px 12px; border-bottom: 1px solid var(--border); font-size: 14px;
+        }
+        .retention-table td:first-child { color: var(--gray); }
+        .retention-table td:last-child { font-weight: 600; text-align: right; }
+        .rights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+        .right-card {
+            background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px;
+        }
+        .right-card h4 { color: var(--teal); font-size: 14px; margin-bottom: 4px; }
+        .right-card p { font-size: 13px; color: var(--gray); margin: 0; }
+        .sensitive-tag {
+            display: inline-block; background: #FEF3C7; color: #92400E;
+            font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .contact-box {
+            background: var(--light); border: 1px solid var(--border); border-radius: 12px;
+            padding: 20px; margin: 24px 0; text-align: center;
+        }
+        .contact-box a { color: var(--teal); text-decoration: none; font-weight: 600; }
+        footer { text-align: center; color: var(--gray); font-size: 12px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); }
+        @media (max-width: 600px) {
+            .rights-grid { grid-template-columns: 1fr; }
+            body { padding: 16px 14px 40px; }
+        }
+
+        .langbar {
+            display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center;
+            font-size: 13px; margin-bottom: 20px; padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .langbar a { color: var(--teal); text-decoration: none; }
+        .langbar span { color: var(--gray); font-weight: 700; }
+        .translation-note {
+            background: var(--light); border: 1px solid var(--border); border-radius: 8px;
+            padding: 12px 14px; margin: 0 0 20px; font-size: 13px; color: var(--gray);
+        }
+        .translation-note a { color: var(--teal); }
+    </style>
+</head>
+<body>
+
+<nav class="langbar">
+    <a href="../">English</a>
+    <a href="../ja/">日本語</a>
+    <a href="../zh-Hant/">繁體中文</a>
+    <span>简体中文</span>
+    <a href="../ko/">한국어</a>
+</nav>
+
+<p class="translation-note">本页为方便阅读所提供的译文。<a href="../">英文版</a>为正式文本，如有歧义，以英文版为准。</p>
+
+<h1>SkulptAI 隐私政策</h1>
+<p class="subtitle">生效日期：2026年1月4日 &nbsp;|&nbsp; 最后更新：2026年8月22日</p>
+
+<!-- Introduction -->
+<div class="intro-box">
+    <p><strong>我们重视你的隐私。</strong> 本隐私政策说明 eResonance（以下称“我们”或“本公司”）在你使用 SkulptAI 应用时，如何收集、使用、存储和保护你的信息。我们高度重视你的数据隐私，尤其是敏感的个人信息与生物识别信息。</p>
+</div>
+
+<!-- Section 1: Data Collection -->
+<div class="section">
+    <div class="section-header">第 1 节</div>
+    <h2>数据收集</h2>
+
+    <h3>A. 个人身份信息（PII）</h3>
+    <div class="item">
+        <p class="item-label">身份信息（发送前剥离） <span class="sensitive-tag">敏感</span></p>
+        <p class="item-desc">我们为账号管理收集你的姓名、电子邮箱和用户 ID。这些数据在任何 AI 处理之前都会被剥离，绝不会发送给第三方 AI 服务。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">精确位置（发送前剥离） <span class="sensitive-tag">敏感</span></p>
+        <p class="item-desc">我们仅在内部使用你的精确 GPS 坐标，以获取高精度的环境数据。该数据会被立即剥离，绝不会与 AI 共享。</p>
+    </div>
+
+    <h3>B. 临床与情境数据（与 AI 共享）</h3>
+    <div class="item">
+        <p class="item-label">用户资料</p>
+        <p class="item-desc">年龄、性别、肤质、病史与目标。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">环境数据</p>
+        <p class="item-desc">大致位置（城市、国家）、紫外线指数和空气质量指数（AQI）。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">皮肤分析数据</p>
+        <p class="item-desc">IGA、CEA、水润度评分等指标，以及护肤记录。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">你自行申报的医美治疗记录 <span class="sensitive-tag">敏感</span></p>
+        <p class="item-desc">若你选择回答，我们会保存你是否注射过填充剂、治疗的面部区域，以及大致时间。这是一条由你自行输入的医美记录，不会从你的扫描中推断。数据保存在你自己的账号区域（users/{你的 ID}/fillerHistory），用于调整容积结果的呈现方式，详见“容积分析免责声明”。你可以随时修改或清除，删除账号时也会一并移除。若你授权某家诊所访问，该记录可能与其共享，详见下方“数据使用”。</p>
+    </div>
+
+    <h3>C. 生物识别与图像数据</h3>
+    <div class="item">
+        <p class="item-label">面部图像 <span class="sensitive-tag">敏感</span></p>
+        <p class="item-desc">通过皮肤分析功能拍摄的图像，用于计算我们专有的皮肤指标。图像仅临时处理，绝不会用于人脸识别、身份识别或生物特征画像。</p>
+    </div>
+</div>
+
+<!-- Face Data Disclosure -->
+<div class="disclosure">
+    <h2>重要披露：面部数据的收集与使用</h2>
+    <p>当你使用皮肤分析功能时，我们按以下方式处理面部图像：</p>
+
+    <div class="item">
+        <p class="item-label">我们采集的内容</p>
+        <p class="item-desc">快速扫描：使用前置摄像头拍摄的单张照片（可能包含 TrueDepth 深度信息），或使用后置摄像头（“扫描朋友”模式，仅 2D，不使用 LiDAR）。3D 扫描：使用前置 TrueDepth 摄像头拍摄的短片段，用于面部几何分析。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">设备端处理</p>
+        <p class="item-desc">面部特征点检测在你的设备本地执行，使用 Apple Vision 和 ARKit 框架。深度图、3D 面部网格和面部纹理绝不会离开你的 iPhone。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">AI 分析 — 实际发送的内容</p>
+        <p class="item-desc">快速扫描会将照片发送至 Google Gemini AI；当 TrueDepth 可用时，还会以提示文本的形式一并发送六个面部区域由深度推算的线条测量值（以毫米为单位），以及你的面部到摄像头的距离。3D 扫描则发送从拍摄中提取的静态帧。我们明确说明这一点，是因为“3D 扫描留在你的 iPhone 上”这句话对深度图和网格而言是真实的，但单独来看会造成误解：由该深度数据推算出的数值，确实会随请求一并发送。除此之外，不会发送任何其他由你面部衍生的数据。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">我们绝不会做的事</p>
+        <p class="item-desc">我们绝不会将面部数据用于人脸识别、身份识别、身份验证或生物特征画像，也绝不会将面部数据出售给第三方。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">保留期限</p>
+        <p class="item-desc">面部图像不会存储在我们的服务器上。Google 端出于处理目的最长保留 48 小时，之后图像会被自动清除。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">你的控制权</p>
+        <p class="item-desc">你可以随时通过“设置 → 删除我的数据”（Settings → Delete My Data）删除所有衍生的分析数据。</p>
+    </div>
+</div>
+
+<!-- Section 2: PII Stripping -->
+<div class="section">
+    <div class="section-header">第 2 节</div>
+    <h2>核心隐私保障：数据剥离</h2>
+    <p>在任何数据发送至外部 AI 模型（Google Gemini）之前，本应用都会强制执行个人身份信息剥离机制。这确保你的临床数据与你的身份保持分离。</p>
+    <div class="guarantee"><span class="check">✓</span><span>应用会自动移除所有直接的个人身份信息（姓名、邮箱、精确 GPS 坐标）。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>AI 服务只会收到提供安全且准确建议所需、且无法识别个人的情境信息（年龄、肤质、城市、紫外线指数）。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>你的身份与敏感个人数据，绝不会以可识别的形式离开你的设备。</span></div>
+</div>
+
+<!-- Third-Party AI Processing -->
+<div class="ai-section">
+    <h2>第三方 AI 处理合作伙伴</h2>
+    <p>我们使用 Google Gemini AI 分析皮肤图像，并提供个性化的护肤建议。</p>
+
+    <h3>数据保护保障</h3>
+    <div class="guarantee"><span class="check">✓</span><span>付费 API 层级：你的数据不会用于训练 AI 模型。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>不会有人工审阅你的图像以改进模型。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>数据通过 TLS 1.3 加密连接传输。</span></div>
+
+    <h3>Google 的数据保留期限</h3>
+    <table class="retention-table">
+        <tr><td>文件上传</td><td>最长 48 小时</td></tr>
+        <tr><td>内存缓存</td><td>24 小时</td></tr>
+        <tr><td>滥用监控</td><td>约 30 天</td></tr>
+    </table>
+</div>
+
+<!-- Section 3: Data Usage -->
+<div class="section">
+    <div class="section-header">第 3 节</div>
+    <h2>数据使用</h2>
+    <p>你的数据仅用于提供和改进本应用的核心功能：</p>
+
+    <div class="item">
+        <p class="item-label">服务提供</p>
+        <p class="item-desc">用于生成个性化的护肤建议与每日洞察。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">安全性与偏差缓解</p>
+        <p class="item-desc">确保建议对你的菲茨帕特里克肤质分型和病史而言是安全的。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">服务改进</p>
+        <p class="item-desc">经去标识化并汇总的数据，可能用于提升我们皮肤分析算法的准确性与公平性。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">与诊所共享数据（可选）</p>
+        <p class="item-desc">你可以选择将数据与皮肤科医生或护肤诊所共享。共享需经你明确同意，并会生成具有时效性的二维码。访问权限按类别授予，而非全有或全无：扫描结果、你的 Facial Aesthetic Score、你的护肤流程，以及你自行申报的医美治疗记录，各自由独立的权限管理。你申报的填充剂记录，只有在你授予治疗记录权限时才会释放。诊所无法访问任何你未授权的内容，且每一次访问都会被记录以备你查阅。</p>
+    </div>
+</div>
+
+<!-- Section 4: Data Storage -->
+<div class="section">
+    <div class="section-header">第 4 节</div>
+    <h2>数据存储与安全</h2>
+
+    <div class="item">
+        <p class="item-label">数据保留</p>
+        <p class="item-desc">你的数据保留期限如下：扫描数据 2 年、护肤流程 1 年、临床扫描 5 年（作为医疗记录）、匿名化研究数据 10 年。期满后数据会自动归档或删除，除非你要求提前删除。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">AI 供应商获得的数据</p>
+        <p class="item-desc">由于我们只传输不含个人身份信息的情境数据，AI 供应商收到的仅为匿名化的情境数据。</p>
+    </div>
+    <div class="item">
+        <p class="item-label">图像处理方式</p>
+        <p class="item-desc">面部图像用于计算指标。在生成这些指标的过程中，原始图像可能被临时存储，但会通过加密加以保护，且不会用于任何其他目的。</p>
+    </div>
+
+    <h3>安全措施</h3>
+    <div class="guarantee"><span class="check">✓</span><span>静态数据加密（AES-256，通过 Google Firebase）</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>传输加密（TLS 1.3）</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>敏感凭证存储于 iOS 钥匙串</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>应用沙盒化与最小权限原则</span></div>
+</div>
+
+<!-- Section 5: Your Rights -->
+<div class="section">
+    <div class="section-header">第 5 节</div>
+    <h2>你的权利</h2>
+    <p>根据适用的数据保护法律（包括 GDPR），你享有以下权利：</p>
+
+    <div class="rights-grid">
+        <div class="right-card">
+            <h4>访问</h4>
+            <p>要求获取我们所持有的关于你的个人数据副本。</p>
+        </div>
+        <div class="right-card">
+            <h4>更正</h4>
+            <p>要求更正你资料中任何不准确的个人身份信息。</p>
+        </div>
+        <div class="right-card">
+            <h4>删除（被遗忘权）</h4>
+            <p>要求删除你的账号及所有相关数据，也可直接在应用设置中启动该流程。</p>
+        </div>
+        <div class="right-card">
+            <h4>退出研究使用</h4>
+            <p>要求不将你的匿名化数据用于未来的算法改进。</p>
+        </div>
+    </div>
+</div>
+
+<!-- AI Data Consent -->
+<div class="section">
+    <div class="section-header">第 6 节</div>
+    <h2>AI 数据共享同意</h2>
+    <p>本节说明个性化建议请求，这与上文所述的扫描分析是分开的。在任何数据发送至 AI 服务之前，SkulptAI 会显示明确的同意对话框，清楚载明：</p>
+    <div class="guarantee"><span class="check">✓</span><span><strong>发送哪些数据：</strong> 皮肤扫描结果、年龄、性别、肤质、菲茨帕特里克分型、病史（过敏、用药、疾病）、生活方式、护肤目标，以及环境情境（城市、紫外线指数、空气质量）。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>由谁接收：</strong> Google Gemini AI（付费 API 层级 — 数据不用于模型训练）。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>此请求不会发送的内容：</strong> 你的姓名、邮箱、照片、精确 GPS 坐标、账号 ID、出生日期和族裔。所有个人标识符都会在传输前被剥离。扫描图像仅作为上文“面部数据”一节所述扫描分析的一部分发送，绝不会随这项建议请求一并发送。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>用户控制权：</strong> 你可以随时在“设置 → 数据隐私”（Settings → Data Privacy）撤回 AI 数据共享同意。若你不同意，应用仍可继续使用，只是不提供 AI 建议功能。</span></div>
+</div>
+
+<!-- Volume Analysis Disclaimer -->
+<div class="section">
+    <div class="section-header">第 7 节</div>
+    <h2>容积分析免责声明</h2>
+    <p>请理解容积数值是什么，以及不是什么：</p>
+    <div class="guarantee"><span class="check">✓</span><span><strong>它们不是对你面部的实际测量值。</strong> 容积数值是依据你的性别与族裔所对应的 30 岁人群参考值，减去 AI 从你的照片估算出的亏损量。该参考值是人群常数，不会根据眼前这张脸进行缩放，因此比该人群更大或更小的脸，结果都会出现偏移。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>与你自己先前的扫描比较，才是可靠的用法。</strong> 两次扫描共有的误差会在比较中相互抵消。我们不支持以立方厘米表示的绝对数值，因为该传感器从未针对已知几何形状的物体进行过标定。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>当两项读数彼此不一致，或两次扫描间隔太近而不具意义时，应用会保留结果，而不是显示一个无法支撑的数字。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>容积分析仅用于健康自我监测，不能替代专业医疗评估。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>填充剂 — 你告诉我们的内容</strong> 应用会询问你是否注射过填充剂、治疗了哪些区域，以及大致时间。这由你自行回答，不会从扫描中推断。你的回答会与个人资料一同保存，并可随时修改或清除。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>该回答如何被使用</strong> 填充剂会改变扫描所读取的组织，因此你申报的治疗会调整结果的呈现方式：可能被填充剂遮蔽的区域会被标示出来；而在填充剂可能仍然存在的情况下，容积比较会被保留，而不是报告为你自身组织的变化。填充剂会逐渐被吸收，因此你提供的时间范围决定了这一判断。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span><strong>本版本未启用从扫描自动检测填充剂的功能。</strong> 本政策的旧版曾将其描述为已上线的功能。应用不会尝试从你的面部几何检测填充剂，而是以“无法提供”的卡片取代该项分析，并仅依据你的申报运行。</span></div>
+    <div class="guarantee"><span class="check">✓</span><span>医疗决策请务必咨询合格的医疗专业人员。</span></div>
+</div>
+
+<!-- Contact -->
+<div class="contact-box">
+    <h3>联系我们</h3>
+    <p>如有任何隐私相关问题，或希望行使你的数据权利：</p>
+    <p><a href="mailto:info@eresonance.ch">info@eresonance.ch</a></p>
+    <p style="color: var(--gray); font-size: 13px; margin-top: 8px;">eResonance &nbsp;|&nbsp; 瑞士苏黎世</p>
+</div>
+
+<footer>
+    <p>&copy; 2024-2026 eResonance. All rights reserved.</p>
+    <p>SkulptAI 是一般健康应用，并非医疗器械。</p>
+</footer>
+
+</body>
+</html>

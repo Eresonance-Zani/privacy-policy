@@ -92,9 +92,30 @@
             .rights-grid { grid-template-columns: 1fr; }
             body { padding: 16px 14px 40px; }
         }
+
+        .langbar {
+            display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center;
+            font-size: 13px; margin-bottom: 20px; padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .langbar a { color: var(--teal); text-decoration: none; }
+        .langbar span { color: var(--gray); font-weight: 700; }
+        .translation-note {
+            background: var(--light); border: 1px solid var(--border); border-radius: 8px;
+            padding: 12px 14px; margin: 0 0 20px; font-size: 13px; color: var(--gray);
+        }
+        .translation-note a { color: var(--teal); }
     </style>
 </head>
 <body>
+
+<nav class="langbar">
+    <span>English</span>
+    <a href="ja/">日本語</a>
+    <a href="zh-Hant/">繁體中文</a>
+    <a href="zh-Hans/">简体中文</a>
+    <a href="ko/">한국어</a>
+</nav>
 
 <h1>SkulptAI Privacy Policy</h1>
 <p class="subtitle">Effective Date: January 4, 2026 &nbsp;|&nbsp; Last Updated: August 22, 2026</p>
